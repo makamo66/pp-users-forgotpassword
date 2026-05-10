@@ -1,16 +1,21 @@
 $(document).ready(function() {
-  $("#forgotForm").validate({
-    rules: {
-      email: {
-        required: true,
-        email: true
-      }
-    },
-    messages: {
-      email: {
-        required: "Please enter your email address",
-        email: "Please enter a valid email address"
-      }
+  var $email = $('#emailInput');
+  var $error = $('#emailError');
+  var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function validateEmail() {
+    var value = $email.val().trim();
+    if (value === '') {
+      $error.text('Please enter your email address');
+      return false;
     }
-  });
+    if (!emailRegex.test(value)) {
+      $error.text('Please enter a valid email address');
+      return false;
+    }
+    $error.text('');
+    return true;
+  }
+
+  $email.on('blur input', validateEmail);
 });
